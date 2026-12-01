@@ -588,6 +588,9 @@ function TransactionRow({
         ],
         outgoing ? 'text-red-700' : 'text-green-700',
       ]
+  // A transfer's description is already among its details; any other transaction gets it as its own
+  // third line (only when there is one, so rows without a note keep their height).
+  const note = pair ? null : transaction.description
 
   return (
     <Link
@@ -605,6 +608,12 @@ function TransactionRow({
         <span className="block truncate text-xs text-slate-500">
           {details.filter(Boolean).join(' · ')}
         </span>
+        {note && (
+          // One line, cut with "…" when long; `title` shows the whole note on hover.
+          <span className="block truncate text-xs text-slate-400 italic" title={note}>
+            {note}
+          </span>
+        )}
       </span>
       <span className={`shrink-0 text-sm font-semibold ${tone}`}>
         {transaction.type_sign}
