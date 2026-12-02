@@ -9,9 +9,9 @@
       "contact": "Kontakt"
     },
     "hero": {
-      "eyebrow": "Finansije · Fitnes · Ishrana",
-      "title": "Novac, treninzi i obroci na jednom mestu",
-      "subtitle": "Helemy prati tvoje troškove, budžete, treninge i ishranu, sam ili zajedno sa ukućanima, na računaru i telefonu."
+      "eyebrow": "Finansije · Fitnes · Ishrana · Mentalno zdravlje",
+      "title": "Novac, treninzi, obroci i raspoloženje na jednom mestu",
+      "subtitle": "Helemy prati tvoje troškove, budžete, treninge, ishranu i raspoloženje, sam ili zajedno sa ukućanima, na računaru i telefonu."
     },
     "modules": {
       "title": "Sve što pratiš, u jednoj aplikaciji",
@@ -28,9 +28,13 @@
         "title": "Ishrana",
         "text": "Dnevnik obroka sa kalorijama i makronutrijentima i baza namirnica sa vrednostima na 100 g."
       },
+      "mentalHealth": {
+        "title": "Mentalno zdravlje",
+        "text": "Kako se osećaš kroz dan: ocena od 1 do 10, osećanja i njihova jačina, kalendar raspoloženja i statistika. Beleške i osećanja vidiš samo ti."
+      },
       "household": {
         "title": "Domaćinstvo",
-        "text": "Pozovi ukućane i vodite finansije, treninge i ishranu zajedno, u istom domaćinstvu."
+        "text": "Pozovi ukućane i vodite finansije, treninge i ishranu zajedno, u istom domaćinstvu, uz uvid u to kakav je dan ko imao."
       }
     },
     "how": {
@@ -41,7 +45,7 @@
       },
       "track": {
         "title": "Unosi svoj dan",
-        "text": "Dodaj troškove, treninge i obroke kad se dese, sa računara ili telefona."
+        "text": "Dodaj troškove, treninge, obroke i kako se osećaš kad se dese, sa računara ili telefona."
       },
       "progress": {
         "title": "Prati napredak",
@@ -50,13 +54,13 @@
     },
     "cta": {
       "title": "Spreman da počneš?",
-      "text": "Napravi nalog i imaj finansije, trening i ishranu pod kontrolom.",
+      "text": "Napravi nalog i imaj finansije, trening, ishranu i raspoloženje na jednom mestu.",
       "register": "Napravi nalog",
       "login": "Već imam nalog"
     },
     "about": {
       "title": "O nama",
-      "text": "Helemy je nastao iz potrebe da novac, trening i ishrana budu na jednom mestu, jednostavno i bez reklama."
+      "text": "Helemy je nastao iz potrebe da novac, trening, ishrana i mentalno zdravlje budu na jednom mestu, jednostavno i bez reklama."
     },
     "contact": {
       "title": "Kontakt",

@@ -9,9 +9,9 @@
       "contact": "Contact"
     },
     "hero": {
-      "eyebrow": "Finances · Fitness · Nutrition",
-      "title": "Money, workouts and meals in one place",
-      "subtitle": "Helemy tracks your spending, budgets, workouts and nutrition, alone or together with your household, on your computer and phone."
+      "eyebrow": "Finances · Fitness · Nutrition · Mental health",
+      "title": "Money, workouts, meals and mood in one place",
+      "subtitle": "Helemy tracks your spending, budgets, workouts, nutrition and mood, alone or together with your household, on your computer and phone."
     },
     "modules": {
       "title": "Everything you track, in one app",
@@ -28,9 +28,13 @@
         "title": "Nutrition",
         "text": "A meal diary with calories and macros, and a food database with values per 100 g."
       },
+      "mentalHealth": {
+        "title": "Mental health",
+        "text": "How you feel through the day: a score from 1 to 10, emotions and how strong they are, a mood calendar and statistics. Your notes and emotions are seen only by you."
+      },
       "household": {
         "title": "Household",
-        "text": "Invite the people you live with and keep finances, workouts and nutrition together, in one household."
+        "text": "Invite the people you live with and keep finances, workouts and nutrition together, in one household, and see how everyone's day went."
       }
     },
     "how": {
@@ -41,7 +45,7 @@
       },
       "track": {
         "title": "Log your day",
-        "text": "Add expenses, workouts and meals as they happen, from your computer or phone."
+        "text": "Add expenses, workouts, meals and how you feel as they happen, from your computer or phone."
       },
       "progress": {
         "title": "Follow your progress",
@@ -50,13 +54,13 @@
     },
     "cta": {
       "title": "Ready to start?",
-      "text": "Create an account and keep your finances, training and nutrition under control.",
+      "text": "Create an account and keep your finances, training, nutrition and mood in one place.",
       "register": "Create an account",
       "login": "I already have an account"
     },
     "about": {
       "title": "About",
-      "text": "Helemy was made so that money, training and nutrition live in one place, simply and without ads."
+      "text": "Helemy was made so that money, training, nutrition and mental health live in one place, simply and without ads."
     },
     "contact": {
       "title": "Contact",
