@@ -1,6 +1,6 @@
 # api — Helemy REST API
 
-Django REST Framework backend for personal finances, fitness and nutrition. It is the single source of
+Django REST Framework backend for personal finances, fitness, nutrition and mental health. It is the single source of
 data for the future web (`../web`) and mobile (`../mobile`) clients, which talk to it only over HTTP/JSON.
 
 ## Stack
@@ -23,6 +23,7 @@ api/
 ├── finances/       # Accounts, transfers, category groups, categories, transactions, budgets
 ├── fitness/        # Muscle groups (global), exercises, trainings, items, sets
 ├── nutrition/      # Foods, consumptions, weekly summary
+├── mental_health/  # Emotions (global), mood entries, day scores, statistics
 ├── common/         # Household mixins, permissions, pagination, scoped FK field, test helpers
 ├── locale/         # Serbian translations of the API's messages (sr_Latn/LC_MESSAGES/django.po + .mo)
 ├── data/           # SQLite for `runserver` on the host; create it with `mkdir data` before `migrate`, gitignored (Docker uses ../infrastructure/data/)
@@ -196,6 +197,7 @@ Endpoint groups:
 | `/api/finances/` | `accounts/`, `transfers/`, `category-groups/`, `categories/`, `transactions/` (+ `suggestions/`, `breakdown/`, `balance-history/`), `budgets/`, `budgets/all/` |
 | `/api/fitness/` | `muscle-groups/` (read-only; the 8 defaults are seeded by migration, edit them in the admin), `exercises/`, `trainings/` (+ `exercises/{id}/image/`, `trainings/{id}/sets/`), `training-items/`, `training-sets/` |
 | `/api/nutrition/` | `foods/`, `consumptions/` (`?date=`, `?start_date=`, `?end_date=`, `?food=`, `?user=`), `consumptions/weekly-summary/` |
+| `/api/mental-health/` | `emotions/` (read-only; the 21 defaults are seeded by migration, edit them in the admin), `entries/` (`?date=`, `?start_date=`, `?end_date=`), `days/` (`?start_date=`, `?end_date=`, `?user=`), `days/{date}/` (GET, PUT), `stats/` (`?start_date=`, `?end_date=`) |
 
 ## Finance rules worth knowing
 
@@ -274,6 +276,29 @@ Endpoint groups:
   whole household's entries; `?user=` narrows it to one member (the web diary asks for its own).
 - `consumptions/weekly-summary/?date=` returns the 7 days (Monday-Sunday) of that date's week, with
   household totals and a `by_user` row for every member (zeros included).
+
+## Mental health rules worth knowing
+
+- **Privacy**: entries, their emotions and notes, a day's note and the statistics are only ever the
+  requesting user's own (another member's entry is a 404). Household members share one thing: the
+  day scores, through `days/`.
+- An entry (`entries/`) is how the user felt at one moment: `date`, `time`, `score` 1-10, an optional
+  `note` and `emotions`, a list of `{emotion_id, intensity}` (intensity 1-5, each emotion once per entry).
+  A `PATCH` without `emotions` keeps them; with it, it replaces them.
+- A day (`MoodDay`, one per user and date) sums the day up. Its `score` (one decimal) is the average of the
+  day's entries, rounded half up, until the user sets it by hand with `PUT days/{date}/`
+  (`{"score": 8, "note": "..."}`; `is_manual` becomes true). Every later change to the day's entries (new,
+  edited, deleted, moved to another date) makes it the average again. `score: null` hands it back to the
+  average on purpose. A day can be rated by hand without entries; when its last entry is deleted, a
+  manual score stays and an automatic one is cleared (a day with neither a score nor a note is removed).
+- `GET days/{date}/` is the user's own day: `score`, `is_manual`, `note`, `average` (of the entries, what
+  `score` goes back to) and `entries` (by time). `GET days/?start_date=&end_date=` lists the scored days
+  (`user_id`, `date`, `score`) of every member, `?user=` one member; the period is required, at most 366 days.
+- `stats/?start_date=&end_date=` (required, at most 366 days): the user's scored days and their average,
+  the number of entries, the emotions by how often they came up (with the average intensity), the average
+  per weekday (1 = Monday, every weekday present) and on days with and without a training of theirs.
+- Emotions are global reference data, like muscle groups. Clients translate them by `key` and fall back
+  to `name` (Serbian) for one added in the admin.
 
 ## Data isolation (important)
 

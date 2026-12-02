@@ -19,6 +19,7 @@ urlpatterns = [
     path("api/finances/", include("finances.urls")),
     path("api/fitness/", include("fitness.urls")),
     path("api/nutrition/", include("nutrition.urls")),
+    path("api/mental-health/", include("mental_health.urls")),
 ]
 
 if settings.DEBUG:

@@ -74,7 +74,9 @@
     "profile": "Profile",
     "finances": "Finances",
     "fitness": "Fitness",
-    "nutrition": "Nutrition"
+    "nutrition": "Nutrition",
+    "mentalHealth": "Mental health",
+    "mentalHealthShort": "Mind"
   },
   "common": {
     "loading": "Loading…",
@@ -531,6 +533,110 @@
       "per100Hint": "Values per 100 g (as on the label)",
       "deleteConfirm": "Delete this food?",
       "inUse": "This food is in the diary and can't be deleted."
+    }
+  },
+  "mentalHealth": {
+    "title": "Mental health",
+    "tabs": {
+      "day": "Day",
+      "calendar": "Calendar",
+      "stats": "Statistics"
+    },
+    "scoreLabels": {
+      "0": "Very bad",
+      "1": "Bad",
+      "2": "So-so",
+      "3": "Good",
+      "4": "Great"
+    },
+    "emotions": {
+      "joy": "Joy",
+      "calm": "Calm",
+      "gratitude": "Gratitude",
+      "contentment": "Contentment",
+      "love": "Love",
+      "excitement": "Excitement",
+      "pride": "Pride",
+      "hope": "Hope",
+      "relief": "Relief",
+      "energy": "Energy",
+      "stress": "Stress",
+      "anxiety": "Anxiety",
+      "sadness": "Sadness",
+      "anger": "Anger",
+      "frustration": "Frustration",
+      "tiredness": "Tiredness",
+      "loneliness": "Loneliness",
+      "fear": "Fear",
+      "guilt": "Guilt",
+      "disappointment": "Disappointment",
+      "boredom": "Boredom"
+    },
+    "fields": {
+      "date": "Date",
+      "time": "Time",
+      "score": "How do you feel (1–10)?",
+      "emotions": "Emotions",
+      "note": "Note"
+    },
+    "validation": {
+      "score": "Pick a score from 1 to 10."
+    },
+    "day": {
+      "previous": "Previous day",
+      "next": "Next day",
+      "summary": "Day score",
+      "noScore": "No score",
+      "manual": "Set by hand",
+      "average": "Average of entries ({{count}})",
+      "noEntries": "No entries for this day yet",
+      "pick": "Day score",
+      "change": "Change the score",
+      "backToAverage": "Back to the average ({{average}})",
+      "rule": "The day score is the average of the entries. If you change it, your score stands until the next entry of that day is added, edited or deleted. Household members see only the day score.",
+      "note": "Note about the day (only you see it)",
+      "saveNote": "Save the note"
+    },
+    "entries": {
+      "title": "Entries",
+      "new": "New entry",
+      "empty": "No entries for this day yet. Add how you feel.",
+      "newTitle": "How do you feel?",
+      "editTitle": "Edit entry",
+      "backToDay": "Back to the day",
+      "deleteConfirm": "Delete this entry?",
+      "pleasant": "Pleasant",
+      "unpleasant": "Unpleasant",
+      "intensity": "Intensity (1–5)",
+      "intensityOf": "Intensity: {{emotion}}",
+      "intensityLevel": "Intensity {{level}} of 5",
+      "notePlaceholder": "What happened? (optional)"
+    },
+    "calendar": {
+      "average": "Month's average",
+      "ratedDays": "Rated days",
+      "member": "Household member",
+      "legend": "Score:"
+    },
+    "stats": {
+      "tooLong": "A period can be at most a year (366 days).",
+      "average": "Average day score",
+      "ratedDays": "Rated days",
+      "entries": "Entries",
+      "trend": "Score per day",
+      "noData": "No data for this period.",
+      "emotions": "Most frequent emotions",
+      "emotionCount": "{{count}}× · intensity {{intensity}}",
+      "weekdays": "Average per weekday",
+      "training": "Training and mood",
+      "withTraining": "With training ({{count}})",
+      "withoutTraining": "No training ({{count}})"
+    },
+    "home": {
+      "today": "Today's day score",
+      "me": "Me",
+      "howAreYou": "How do you feel?",
+      "openDay": "Open the day"
     }
   },
   "date": {

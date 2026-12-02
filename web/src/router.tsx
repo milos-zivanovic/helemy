@@ -4,6 +4,11 @@ import { AppLayout } from './layouts/AppLayout'
 import { FinancesLayout } from './finances/FinancesLayout'
 import { FitnessLayout } from './fitness/FitnessLayout'
 import { NutritionLayout } from './nutrition/NutritionLayout'
+import { MentalHealthLayout } from './mentalHealth/MentalHealthLayout'
+import { MoodCalendarPage } from './pages/MoodCalendarPage'
+import { MoodDayPage } from './pages/MoodDayPage'
+import { EditMoodEntryPage, NewMoodEntryPage } from './pages/MoodEntryFormPage'
+import { MoodStatsPage } from './pages/MoodStatsPage'
 import { DiaryPage } from './pages/DiaryPage'
 import { EditFoodPage, NewFoodPage } from './pages/FoodFormPage'
 import { FoodsPage } from './pages/FoodsPage'
@@ -77,6 +82,18 @@ export const router = createBrowserRouter([
           { path: 'foods', element: <FoodsPage /> },
           { path: 'foods/new', element: <NewFoodPage /> },
           { path: 'foods/:id', element: <EditFoodPage /> },
+        ],
+      },
+      {
+        path: 'mental-health',
+        element: <MentalHealthLayout />,
+        children: [
+          { index: true, element: <Navigate to="day" replace /> },
+          { path: 'day', element: <MoodDayPage /> },
+          { path: 'entries/new', element: <NewMoodEntryPage /> },
+          { path: 'entries/:id', element: <EditMoodEntryPage /> },
+          { path: 'calendar', element: <MoodCalendarPage /> },
+          { path: 'stats', element: <MoodStatsPage /> },
         ],
       },
       {
