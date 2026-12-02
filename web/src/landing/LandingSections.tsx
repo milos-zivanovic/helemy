@@ -13,12 +13,20 @@ const YEAR = new Date().getFullYear()
 // Placeholder until there's a real address.
 const CONTACT_EMAIL = 'kontakt@helemy.com'
 
-// `key` as a union of the four names (not any string), so `t()` can check the keys built from it.
-const MODULES: { key: 'finances' | 'fitness' | 'nutrition' | 'household'; icon: IconName }[] = [
+// `key` as a union of the names (not any string), so `t()` can check the keys built from it.
+// Five cards: three in the first row from a laptop up, the last two centred under them (a 6-column
+// grid where every card spans two; the fourth starts at column 2). On a tablet two per row, the
+// last one as wide as the row.
+const MODULES: {
+  key: 'finances' | 'fitness' | 'nutrition' | 'mentalHealth' | 'household'
+  icon: IconName
+  className?: string
+}[] = [
   { key: 'finances', icon: 'wallet' },
   { key: 'fitness', icon: 'dumbbell' },
   { key: 'nutrition', icon: 'apple' },
-  { key: 'household', icon: 'users' },
+  { key: 'mentalHealth', icon: 'smile', className: 'lg:col-start-2' },
+  { key: 'household', icon: 'users', className: 'sm:col-span-2' },
 ]
 
 const STEPS = ['account', 'track', 'progress'] as const
@@ -47,9 +55,9 @@ export function LandingSections() {
       <section id="modules" className="scroll-mt-16 bg-slate-50/70 py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <SectionTitle title={t('landing.modules.title')} text={t('landing.modules.subtitle')} />
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {MODULES.map(({ key, icon }) => (
-              <div key={key} className="surface p-6">
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-6">
+            {MODULES.map(({ key, icon, className = '' }) => (
+              <div key={key} className={`surface p-6 lg:col-span-2 ${className}`}>
                 <span className="bg-brand-50 text-brand-600 inline-flex size-11 items-center justify-center rounded-xl">
                   <Icon name={icon} className="size-6" />
                 </span>
