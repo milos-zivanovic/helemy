@@ -9,12 +9,14 @@ import { StatTile } from '../components/StatTile'
 import { TextLink } from '../components/TextLink'
 import { useAccounts, useActiveBudgets, usePeriodTotals } from '../finances/hooks'
 import { useTrainingStats } from '../fitness/hooks'
-import { useActiveHousehold, useInvitations } from '../household/hooks'
+import { useActiveHousehold, useInvitations, useMembers } from '../household/hooks'
 import { useFormatters } from '../i18n/format'
 import { currentMonth, monthRange, today } from '../lib/dates'
+import { useDayScores } from '../mentalHealth/hooks'
+import { scoreTone } from '../mentalHealth/score'
 import { useWeek } from '../nutrition/hooks'
 
-// Start page: a summary of every section (finances, trainings, nutrition) and what needs the
+// Start page: a summary of every section (finances, trainings, nutrition, mental health) and what needs the
 // user's attention. Each card links to the page with the details.
 export function HomePage() {
   const { t } = useTranslation()
@@ -48,10 +50,59 @@ export function HomePage() {
         </div>
         <div className="flex flex-col gap-6">
           <BudgetsSummary />
+          <MentalHealthSummary userId={me.id} />
           {household && <HouseholdSummary household={household} />}
         </div>
       </div>
     </div>
+  )
+}
+
+// Today's day scores: the user's own and, in a shared household, every other member's (the one
+// part of the mood the members share).
+function MentalHealthSummary({ userId }: { userId: number }) {
+  const { t } = useTranslation()
+  const { formatNumber } = useFormatters()
+  const household = useActiveHousehold()
+  const members = useMembers(household?.id ?? 0)
+  const day = today()
+  const scores = useDayScores(day, day)
+  const scoreOf = (id: number) => scores.data?.find((item) => item.user_id === id)?.score ?? null
+  // The user first, then the others in the household's order.
+  const people = [
+    ...(members.data ?? []).filter((member) => member.id === userId),
+    ...(members.data ?? []).filter((member) => member.id !== userId),
+  ]
+
+  return (
+    <Card title={t('nav.mentalHealth')}>
+      <h3 className="mb-2 text-sm font-medium text-slate-600">{t('mentalHealth.home.today')}</h3>
+      <ul className="flex flex-col gap-2">
+        {people.map((member) => {
+          const score = scoreOf(member.id)
+          return (
+            <li key={member.id} className="flex items-center justify-between gap-3 text-sm">
+              <span className="min-w-0 truncate">
+                {member.id === userId
+                  ? t('mentalHealth.home.me')
+                  : member.full_name || member.email}
+              </span>
+              <span
+                className={`flex h-7 min-w-10 items-center justify-center rounded-md px-2 font-semibold tabular-nums ${scoreTone(score)}`}
+              >
+                {score === null ? '–' : formatNumber(Number(score))}
+              </span>
+            </li>
+          )
+        })}
+      </ul>
+      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+        <TextLink to={`/mental-health/entries/new?date=${day}`}>
+          {t('mentalHealth.home.howAreYou')}
+        </TextLink>
+        <TextLink to="/mental-health/day">{t('mentalHealth.home.openDay')}</TextLink>
+      </div>
+    </Card>
   )
 }
 

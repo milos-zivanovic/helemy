@@ -74,7 +74,9 @@
     "profile": "Profil",
     "finances": "Finansije",
     "fitness": "Fitnes",
-    "nutrition": "Ishrana"
+    "nutrition": "Ishrana",
+    "mentalHealth": "Mentalno zdravlje",
+    "mentalHealthShort": "Mentalno"
   },
   "common": {
     "loading": "Učitavam…",
@@ -531,6 +533,110 @@
       "per100Hint": "Vrednosti na 100 g (kao na deklaraciji)",
       "deleteConfirm": "Obrisati namirnicu?",
       "inUse": "Namirnica je u dnevniku i ne može da se obriše."
+    }
+  },
+  "mentalHealth": {
+    "title": "Mentalno zdravlje",
+    "tabs": {
+      "day": "Dan",
+      "calendar": "Kalendar",
+      "stats": "Statistika"
+    },
+    "scoreLabels": {
+      "0": "Jako loše",
+      "1": "Loše",
+      "2": "Onako",
+      "3": "Dobro",
+      "4": "Odlično"
+    },
+    "emotions": {
+      "joy": "Radost",
+      "calm": "Smirenost",
+      "gratitude": "Zahvalnost",
+      "contentment": "Zadovoljstvo",
+      "love": "Ljubav",
+      "excitement": "Uzbuđenje",
+      "pride": "Ponos",
+      "hope": "Nada",
+      "relief": "Olakšanje",
+      "energy": "Energičnost",
+      "stress": "Stres",
+      "anxiety": "Anksioznost",
+      "sadness": "Tuga",
+      "anger": "Ljutnja",
+      "frustration": "Frustracija",
+      "tiredness": "Umor",
+      "loneliness": "Usamljenost",
+      "fear": "Strah",
+      "guilt": "Krivica",
+      "disappointment": "Razočaranje",
+      "boredom": "Dosada"
+    },
+    "fields": {
+      "date": "Datum",
+      "time": "Vreme",
+      "score": "Kako se osećaš (1–10)?",
+      "emotions": "Osećanja",
+      "note": "Beleška"
+    },
+    "validation": {
+      "score": "Izaberi ocenu od 1 do 10."
+    },
+    "day": {
+      "previous": "Prethodni dan",
+      "next": "Sledeći dan",
+      "summary": "Ocena dana",
+      "noScore": "Bez ocene",
+      "manual": "Uneto ručno",
+      "average": "Prosek unosa ({{count}})",
+      "noEntries": "Još nema unosa za ovaj dan",
+      "pick": "Ocena dana",
+      "change": "Promeni ocenu",
+      "backToAverage": "Vrati na prosek ({{average}})",
+      "rule": "Ocena dana je prosek unosa. Ako je promeniš, važi tvoja ocena sve do sledećeg unosa, izmene ili brisanja unosa tog dana. Ukućani vide samo ocenu dana.",
+      "note": "Beleška o danu (vidiš je samo ti)",
+      "saveNote": "Sačuvaj belešku"
+    },
+    "entries": {
+      "title": "Unosi",
+      "new": "Novi unos",
+      "empty": "Za ovaj dan još nema unosa. Dodaj kako se osećaš.",
+      "newTitle": "Kako se osećaš?",
+      "editTitle": "Izmena unosa",
+      "backToDay": "Nazad na dan",
+      "deleteConfirm": "Obrisati ovaj unos?",
+      "pleasant": "Prijatna",
+      "unpleasant": "Neprijatna",
+      "intensity": "Jačina (1–5)",
+      "intensityOf": "Jačina: {{emotion}}",
+      "intensityLevel": "Jačina {{level}} od 5",
+      "notePlaceholder": "Šta se desilo? (nije obavezno)"
+    },
+    "calendar": {
+      "average": "Prosek meseca",
+      "ratedDays": "Ocenjenih dana",
+      "member": "Član domaćinstva",
+      "legend": "Ocena:"
+    },
+    "stats": {
+      "tooLong": "Period može biti najviše godinu dana (366 dana).",
+      "average": "Prosečna ocena dana",
+      "ratedDays": "Ocenjenih dana",
+      "entries": "Unosa",
+      "trend": "Ocena po danima",
+      "noData": "Nema podataka za ovaj period.",
+      "emotions": "Najčešća osećanja",
+      "emotionCount": "{{count}}× · jačina {{intensity}}",
+      "weekdays": "Prosek po danu u nedelji",
+      "training": "Trening i raspoloženje",
+      "withTraining": "Sa treningom ({{count}})",
+      "withoutTraining": "Bez treninga ({{count}})"
+    },
+    "home": {
+      "today": "Ocena dana danas",
+      "me": "Ja",
+      "howAreYou": "Kako se osećaš?",
+      "openDay": "Otvori dan"
     }
   },
   "date": {

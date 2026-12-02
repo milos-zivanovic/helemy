@@ -1,20 +1,20 @@
 # Helemy
 
-Personal finance, fitness and nutrition tracker. One REST API serves a web client and a mobile app.
+Personal finance, fitness, nutrition and mental health tracker. One REST API serves a web client and a mobile app.
 It replaces the old `wallet` app, whose data was migrated to production on 2026-11-22; `wallet` is shut down.
 
 | Part | Folder | Status | Details |
 |---|---|---|---|
 | REST API (Django + DRF) | [`api/`](api/) | Working | [api/README.md](api/README.md) |
 | Docker Compose | [`infrastructure/`](infrastructure/) | Working locally (dev and prod profiles); production live at https://helemy.com (Cloud Run + Supabase + Cloudflare) | [infrastructure/README.md](infrastructure/README.md), [DEPLOYMENT.md](infrastructure/DEPLOYMENT.md) |
-| Web client (React + TypeScript, Vite) | [`web/`](web/) | Working (auth, household, finances, fitness, nutrition, Docker) | [web/README.md](web/README.md) |
+| Web client (React + TypeScript, Vite) | [`web/`](web/) | Working (auth, household, finances, fitness, nutrition, mental health, Docker) | [web/README.md](web/README.md) |
 | Mobile app (Expo / React Native) | [`mobile/`](mobile/) | Planned | [mobile/README.md](mobile/README.md) |
 
 ## Project structure
 
 ```
 helemy/
-├── api/                    # Django REST API (users, finances, fitness, nutrition); has its own pyproject.toml
+├── api/                    # Django REST API (users, finances, fitness, nutrition, mental health); has its own pyproject.toml
 ├── infrastructure/         # docker-compose.yml with dev / dev-pg / prod profiles
 ├── web/                    # React + TypeScript web client (Vite)
 ├── mobile/                 # Future Expo mobile app
@@ -92,7 +92,7 @@ docker compose --profile dev down
 | http://localhost:8000/admin/ | Django admin |
 | `/api/auth/register/` | Sign up, returns the user and JWT tokens |
 | `/api/auth/token/` | Login with `email` + `password`, returns JWT tokens |
-| `/api/finances/`, `/api/fitness/`, `/api/nutrition/` | Domain endpoints |
+| `/api/finances/`, `/api/fitness/`, `/api/nutrition/`, `/api/mental-health/` | Domain endpoints |
 
 All data is isolated per household; see [api/README.md](api/README.md#data-isolation-important).
 

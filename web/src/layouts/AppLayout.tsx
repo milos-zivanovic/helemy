@@ -62,7 +62,7 @@ export function AppLayout() {
   )
 }
 
-type Section = { to: string; label: string; icon: IconName; badge?: number }
+type Section = { to: string; label: string; shortLabel?: string; icon: IconName; badge?: number }
 
 // The sections of the app, the same in the sidebar and the bottom bar.
 function useSections(): Section[] {
@@ -73,6 +73,13 @@ function useSections(): Section[] {
     { to: '/finances', label: t('nav.finances'), icon: 'wallet' },
     { to: '/fitness', label: t('nav.fitness'), icon: 'dumbbell' },
     { to: '/nutrition', label: t('nav.nutrition'), icon: 'apple' },
+    {
+      to: '/mental-health',
+      label: t('nav.mentalHealth'),
+      // "Mentalno zdravlje" doesn't fit under an icon in the phone's bottom bar
+      shortLabel: t('nav.mentalHealthShort'),
+      icon: 'smile',
+    },
     {
       to: '/household',
       label: t('nav.household'),
@@ -215,7 +222,7 @@ function BottomBar() {
   const sections = useSections()
   return (
     <nav className="fixed inset-x-0 bottom-0 z-20 border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
-      <div className="mx-auto grid max-w-xl grid-cols-5">
+      <div className="mx-auto grid max-w-xl grid-cols-6">
         {sections.map((section) => (
           <NavLink
             key={section.to}
@@ -240,7 +247,7 @@ function BottomBar() {
                     </span>
                   ) : null}
                 </span>
-                <span className="max-w-full truncate">{section.label}</span>
+                <span className="max-w-full truncate">{section.shortLabel ?? section.label}</span>
               </>
             )}
           </NavLink>

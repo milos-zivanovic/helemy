@@ -1,6 +1,6 @@
 # web — Helemy web client
 
-> **Status:** phases 1-5 (auth, household, finances, fitness, nutrition, Docker) done.
+> **Status:** phases 1-5 (auth, household, finances, fitness, nutrition, Docker) done, plus mental health.
 
 Browser client for Helemy. It uses only the REST API in [`../api`](../api/README.md) and never touches
 the database directly.
@@ -159,7 +159,7 @@ TypeScript then reports every place in the web code that no longer matches. The 
 | `/verify-email`               | Confirms the email from the sign up link and logs in   |
 | `/forgot-password`            | Ask for a reset email                                  |
 | `/reset-password`             | Set a new password from the email's link               |
-| `/home`                       | Start page: summary of finances, trainings, nutrition  |
+| `/home`                       | Start page: summary of every section                   |
 | `/household`                  | Household: details, members, invitations               |
 | `/profile`                    | Name and preferences; picture, password change         |
 | `/finances/transactions`      | Main screen: period, filters, totals, list or chart    |
@@ -187,6 +187,11 @@ TypeScript then reports every place in the web code that no longer matches. The 
 | `/nutrition/foods`            | Foods with values per 100 g, searchable                |
 | `/nutrition/foods/new`        | New food                                               |
 | `/nutrition/foods/:id`        | Edit or delete a food                                  |
+| `/mental-health/day`          | Own day (`?date=`, default today): score, entries      |
+| `/mental-health/entries/new`  | New entry (`?date=`, default today)                    |
+| `/mental-health/entries/:id`  | Edit or delete an entry                                |
+| `/mental-health/calendar`     | Month of day scores (`?month=`, `?user=` a member's)   |
+| `/mental-health/stats`        | Own statistics for a period (`?start=`, `?end=`)       |
 
 API error messages (field errors from a 400) come from the API in English.
 
@@ -204,8 +209,8 @@ the whole query cache is refetched.
 `/home` sums up every section, each card linking to its details. From a laptop up it has two columns: on
 the left finances (total balance, each open account as a large tile, this month's income, expenses and
 balance), nutrition (the logged-in member's calories and macros today) and fitness (trainings this month,
-the last training); on the right every budget running today with the total, then the household. On a
-phone the cards are one column in that order.
+the last training); on the right every budget running today with the total, today's day scores (own
+first, then the other members') and the household. On a phone the cards are one column in that order.
 
 ## Finances
 
@@ -292,6 +297,25 @@ Tabs: **Transactions** (the main screen, where `/finances` opens), **Budgets**, 
 - **Foods** (`/nutrition/foods`): shared by the household, values per 100 g as whole numbers (kcal
   0-900, macros 0-100 g). A food that is in someone's diary can't be deleted.
 
+## Mental health
+
+How the user feels, per day. The API's rules (averages, privacy) are in
+[`../api/README.md`](../api/README.md#mental-health-rules-worth-knowing); `src/mentalHealth/` has the hooks,
+the score colours (`score.ts`: five bands from red to green, shared by every page) and the pickers.
+
+- **Day** (`/mental-health/day`): the day's score (the entries' average, or the one the user picked;
+  "Back to the average" undoes a pick), a private note and the entries by time. An entry
+  (`/mental-health/entries/new`) is a moment: time, a score 1-10 (`ScorePicker`, ten radio buttons),
+  emotions as chips, pleasant and unpleasant apart, each with an intensity 1-5 (`EmotionPicker`), and a
+  note. Emotions are translated by their `key` (`mentalHealth.emotions.*`); one added in the admin
+  shows its Serbian name.
+- **Calendar** (`/mental-health/calendar`): a month, every day coloured by its score, with the month's
+  average. With a shared household a select shows another member's month (scores only); own days open
+  the day's page.
+- **Statistics** (`/mental-health/stats`, default this month, at most a year): average day score, rated
+  days, entries, the score per day as columns, the most frequent emotions, the average per weekday and on
+  days with and without a training. Only ever the user's own.
+
 ## Data loading
 
 TanStack Query: `useQuery` for reads, `useMutation` for writes. Every query has a key (`['me']`,
@@ -347,6 +371,7 @@ web/src/
 ├── finances/              # Finance hooks, schemas, transaction form, section layout
 ├── fitness/               # Fitness hooks, schemas, training cards, progress chart, section layout
 ├── nutrition/             # Nutrition hooks, schemas, food search box, section layout
+├── mentalHealth/          # Mental health hooks, score colours, score and emotion pickers, section layout
 ├── household/             # Household hooks (queries, mutations) and page sections
 ├── landing/               # Sections of the public one-page website (below the login/sign up card)
 ├── layouts/               # AuthLayout (public website), AppLayout (sidebar on desktop, top + bottom bar on a phone)

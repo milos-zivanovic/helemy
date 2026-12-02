@@ -1095,6 +1095,160 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/mental-health/days/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description `days/?start_date=&end_date=` lists the day scores of every household member in the period
+         *     (`user` for one member): the part of the mood they share. `days/{date}/` is the user's own
+         *     day with its note and entries; PUT sets its score by hand (or back to the average with null).
+         */
+        get: operations["mental_health_days_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/mental-health/days/{date}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description `days/?start_date=&end_date=` lists the day scores of every household member in the period
+         *     (`user` for one member): the part of the mood they share. `days/{date}/` is the user's own
+         *     day with its note and entries; PUT sets its score by hand (or back to the average with null).
+         */
+        get: operations["mental_health_days_retrieve"];
+        /**
+         * @description `days/?start_date=&end_date=` lists the day scores of every household member in the period
+         *     (`user` for one member): the part of the mood they share. `days/{date}/` is the user's own
+         *     day with its note and entries; PUT sets its score by hand (or back to the average with null).
+         */
+        put: operations["mental_health_days_update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/mental-health/emotions/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Global, read-only reference data (no household), managed through the admin. */
+        get: operations["mental_health_emotions_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/mental-health/emotions/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description Global, read-only reference data (no household), managed through the admin. */
+        get: operations["mental_health_emotions_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/mental-health/entries/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description The user's own entries (another member's are a 404). Every change recalculates the day's
+         *     score (mental_health.services.refresh_day), also one the user had set by hand.
+         */
+        get: operations["mental_health_entries_list"];
+        put?: never;
+        /**
+         * @description The user's own entries (another member's are a 404). Every change recalculates the day's
+         *     score (mental_health.services.refresh_day), also one the user had set by hand.
+         */
+        post: operations["mental_health_entries_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/mental-health/entries/{id}/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * @description The user's own entries (another member's are a 404). Every change recalculates the day's
+         *     score (mental_health.services.refresh_day), also one the user had set by hand.
+         */
+        get: operations["mental_health_entries_retrieve"];
+        /**
+         * @description The user's own entries (another member's are a 404). Every change recalculates the day's
+         *     score (mental_health.services.refresh_day), also one the user had set by hand.
+         */
+        put: operations["mental_health_entries_update"];
+        post?: never;
+        /**
+         * @description The user's own entries (another member's are a 404). Every change recalculates the day's
+         *     score (mental_health.services.refresh_day), also one the user had set by hand.
+         */
+        delete: operations["mental_health_entries_destroy"];
+        options?: never;
+        head?: never;
+        /**
+         * @description The user's own entries (another member's are a 404). Every change recalculates the day's
+         *     score (mental_health.services.refresh_day), also one the user had set by hand.
+         */
+        patch: operations["mental_health_entries_partial_update"];
+        trace?: never;
+    };
+    "/api/mental-health/stats/": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description The user's own mood statistics for a period (at most a year); see services.stats. */
+        get: operations["mental_health_stats_retrieve"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/nutrition/consumptions/": {
         parameters: {
             query?: never;
@@ -1481,8 +1635,43 @@ export interface components {
             /** Format: decimal */
             percentage: string;
         };
+        DayUpdateRequest: {
+            /** Format: decimal */
+            score: string | null;
+            note?: string;
+        };
         EmailVerificationRequest: {
             token: string;
+        };
+        Emotion: {
+            readonly id: number;
+            key: string;
+            name: string;
+            is_positive?: boolean;
+            /** Format: int64 */
+            order?: number;
+        };
+        EmotionStats: {
+            id: number;
+            key: string;
+            name: string;
+            is_positive: boolean;
+            count: number;
+            /** Format: decimal */
+            average_intensity: string;
+        };
+        /** @description An emotion of an entry: written as `emotion_id` + `intensity`, read with the emotion's data. */
+        EntryEmotion: {
+            emotion_id: number;
+            readonly key: string;
+            readonly name: string;
+            readonly is_positive: boolean;
+            intensity: number;
+        };
+        /** @description An emotion of an entry: written as `emotion_id` + `intensity`, read with the emotion's data. */
+        EntryEmotionRequest: {
+            emotion_id: number;
+            intensity: number;
         };
         Exercise: {
             readonly id: number;
@@ -1668,6 +1857,39 @@ export interface components {
             carbs: number;
             fat: number;
         };
+        /** @description A day as every household member sees it: whose it is, the date and the score, nothing more. */
+        MoodDayList: {
+            readonly user_id: number;
+            /** Format: date */
+            date: string;
+            /** Format: decimal */
+            score?: string | null;
+        };
+        MoodEntry: {
+            readonly id: number;
+            /** Format: date */
+            date: string;
+            /** Format: time */
+            time: string;
+            score: number;
+            emotions?: components["schemas"]["EntryEmotion"][];
+            /** Notes */
+            note?: string;
+            /** Format: date-time */
+            readonly created_at: string;
+            /** Format: date-time */
+            readonly updated_at: string;
+        };
+        MoodEntryRequest: {
+            /** Format: date */
+            date: string;
+            /** Format: time */
+            time: string;
+            score: number;
+            emotions?: components["schemas"]["EntryEmotionRequest"][];
+            /** Notes */
+            note?: string;
+        };
         /** @description Muscle groups are global reference data shared by all households. */
         MuscleGroup: {
             readonly id: number;
@@ -1699,6 +1921,18 @@ export interface components {
         };
         /** @enum {unknown} */
         NullEnum: null;
+        /** @description The user's own day: its summary, the entries' average and the entries themselves. */
+        OwnDay: {
+            /** Format: date */
+            date: string;
+            /** Format: decimal */
+            score: string | null;
+            is_manual: boolean;
+            note: string;
+            /** Format: decimal */
+            average: string | null;
+            entries: components["schemas"]["MoodEntry"][];
+        };
         PaginatedBudgetList: {
             /** @example 123 */
             count: number;
@@ -1846,6 +2080,25 @@ export interface components {
              */
             previous?: string | null;
             results: components["schemas"]["Household"][];
+            /** @example 3 */
+            total_pages: number;
+            /** @example 1 */
+            current_page: number;
+        };
+        PaginatedMoodEntryList: {
+            /** @example 123 */
+            count: number;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=4
+             */
+            next?: string | null;
+            /**
+             * Format: uri
+             * @example http://api.example.org/accounts/?page=2
+             */
+            previous?: string | null;
+            results: components["schemas"]["MoodEntry"][];
             /** @example 3 */
             total_pages: number;
             /** @example 1 */
@@ -2049,6 +2302,16 @@ export interface components {
         PatchedHouseholdUpdateRequest: {
             name?: string;
         };
+        PatchedMoodEntryRequest: {
+            /** Format: date */
+            date?: string;
+            /** Format: time */
+            time?: string;
+            score?: number;
+            emotions?: components["schemas"]["EntryEmotionRequest"][];
+            /** Notes */
+            note?: string;
+        };
         PatchedTrainingSetRequest: {
             /** Format: decimal */
             weight?: string | null;
@@ -2126,6 +2389,25 @@ export interface components {
         ResendVerificationRequest: {
             /** Format: email */
             email: string;
+        };
+        ScoreSummary: {
+            days_count: number;
+            /** Format: decimal */
+            average_score: string | null;
+        };
+        Stats: {
+            days_count: number;
+            /** Format: decimal */
+            average_score: string | null;
+            /** Format: date */
+            start_date: string;
+            /** Format: date */
+            end_date: string;
+            entries_count: number;
+            emotions: components["schemas"]["EmotionStats"][];
+            weekdays: components["schemas"]["WeekdaySummary"][];
+            with_training: components["schemas"]["ScoreSummary"];
+            without_training: components["schemas"]["ScoreSummary"];
         };
         /**
          * @description * `pending` - pending
@@ -2425,6 +2707,13 @@ export interface components {
             language?: string;
             currency?: string;
             weight_unit?: components["schemas"]["WeightUnitEnum"];
+        };
+        WeekdaySummary: {
+            days_count: number;
+            /** Format: decimal */
+            average_score: string | null;
+            /** @description 1 = Monday ... 7 = Sunday */
+            weekday: number;
         };
         WeeklyNutritionSummary: {
             /** Format: date */
@@ -4681,6 +4970,304 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["TrainingSet"];
+                };
+            };
+        };
+    };
+    mental_health_days_list: {
+        parameters: {
+            query: {
+                end_date: string;
+                start_date: string;
+                /** @description Only this member's days */
+                user?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MoodDayList"][];
+                };
+            };
+        };
+    };
+    mental_health_days_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                date: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnDay"];
+                };
+            };
+        };
+    };
+    mental_health_days_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                date: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DayUpdateRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["DayUpdateRequest"];
+                "multipart/form-data": components["schemas"]["DayUpdateRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnDay"];
+                };
+            };
+        };
+    };
+    mental_health_emotions_list: {
+        parameters: {
+            query?: {
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A search term. */
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Emotion"][];
+                };
+            };
+        };
+    };
+    mental_health_emotions_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this emotion. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Emotion"];
+                };
+            };
+        };
+    };
+    mental_health_entries_list: {
+        parameters: {
+            query?: {
+                /** @description Exact date */
+                date?: string;
+                /** @description Date on or before */
+                end_date?: string;
+                /** @description Which field to use when ordering the results. */
+                ordering?: string;
+                /** @description A page number within the paginated result set. */
+                page?: number;
+                /** @description Number of results to return per page. */
+                page_size?: number;
+                /** @description A search term. */
+                search?: string;
+                /** @description Date on or after */
+                start_date?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaginatedMoodEntryList"];
+                };
+            };
+        };
+    };
+    mental_health_entries_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MoodEntryRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["MoodEntryRequest"];
+                "multipart/form-data": components["schemas"]["MoodEntryRequest"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MoodEntry"];
+                };
+            };
+        };
+    };
+    mental_health_entries_retrieve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this mood entry. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MoodEntry"];
+                };
+            };
+        };
+    };
+    mental_health_entries_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this mood entry. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MoodEntryRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["MoodEntryRequest"];
+                "multipart/form-data": components["schemas"]["MoodEntryRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MoodEntry"];
+                };
+            };
+        };
+    };
+    mental_health_entries_destroy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this mood entry. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No response body */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    mental_health_entries_partial_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description A unique integer value identifying this mood entry. */
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["PatchedMoodEntryRequest"];
+                "application/x-www-form-urlencoded": components["schemas"]["PatchedMoodEntryRequest"];
+                "multipart/form-data": components["schemas"]["PatchedMoodEntryRequest"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MoodEntry"];
+                };
+            };
+        };
+    };
+    mental_health_stats_retrieve: {
+        parameters: {
+            query: {
+                end_date: string;
+                start_date: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Stats"];
                 };
             };
         };

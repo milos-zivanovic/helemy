@@ -85,6 +85,7 @@ INSTALLED_APPS = [
     "finances",
     "fitness",
     "nutrition",
+    "mental_health",
 ]
 
 MIDDLEWARE = [

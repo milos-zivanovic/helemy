@@ -51,6 +51,13 @@ const PATHS = {
       <path d="M6 12h10" />
     </>
   ),
+  smile: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M8.5 14.5c1.8 2 5.2 2 7 0" />
+      <path d="M9 9.5v.5M15 9.5v.5" />
+    </>
+  ),
   filter: <path d="M4 5h16l-6 7.5V19l-4 1.5v-8L4 5Z" />,
   plus: <path d="M12 5v14M5 12h14" />,
   calendar: (
